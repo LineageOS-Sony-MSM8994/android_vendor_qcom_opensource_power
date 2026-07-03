@@ -45,6 +45,7 @@ cc_binary {
         "main.cpp",
         "PowerHintSession.cpp",
     ] + select(soong_config_variable("ANDROID", "target_board_platform"), {
+        "msm8994": ["power-8994.c"],
         "msm8996": ["power-8996.c"],
         "msm8937": ["power-8937.c"],
         "msm8953": ["power-8953.c"],
