@@ -82,9 +82,7 @@ static int interaction_handle = 0;
 int power_hint_override(power_hint_t hint, void* data) {
     switch (hint) {
         case POWER_HINT_INTERACTION: {
-            /* 3000ms floor: hints fire at gesture start; at 1500 the lock expired
-             * mid-swipe, core_ctl dropped the A57s and frames ran 2x slower on A53. */
-            int duration = 3000;
+            int duration = 1500;
             if (data) {
                 int input_duration = *((int*)data);
                 if (input_duration > duration) duration = input_duration;
